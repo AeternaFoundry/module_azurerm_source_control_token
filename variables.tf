@@ -43,10 +43,26 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.source_control_tokens : (
+        (v.token_key_vault_id == null) == (v.token_key_vault_secret_name == null)
+      )
+    ])
+    error_message = "must set both token_key_vault_id and token_key_vault_secret_name, or neither"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.source_control_tokens : (
+        (v.token_secret_key_vault_id == null) == (v.token_secret_key_vault_secret_name == null)
+      )
+    ])
+    error_message = "must set both token_secret_key_vault_id and token_secret_key_vault_secret_name, or neither"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.source_control_tokens : (
         contains(["Bitbucket", "Dropbox", "GitHub", "OneDrive"], v.type)
       )
     ])
-    error_message = "must be one of: Bitbucket, Dropbox, GitHub, OneDrive"
+    error_message = "must be one of: \"Bitbucket\", \"Dropbox\", \"GitHub\", \"OneDrive\""
   }
   validation {
     condition = alltrue([
